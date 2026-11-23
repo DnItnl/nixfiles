@@ -1,0 +1,13 @@
+secrets/
+*.key
+*.pem
+.env
+result
+result-*
+*.swp
+*.ovpn
+*.p12
+*.pfx
+.ssh/
+.env.*
+!.env.example
