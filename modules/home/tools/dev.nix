@@ -26,6 +26,7 @@
     gleam
     erlang
     rebar3
+    sqlite
   ];
 
   home.sessionVariables = {

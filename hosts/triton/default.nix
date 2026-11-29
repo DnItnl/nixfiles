@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./facer.nix
     ./nvidia.nix
     ./power.nix
     ../../modules/system

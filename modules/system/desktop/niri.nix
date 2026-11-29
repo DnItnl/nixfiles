@@ -1,9 +1,15 @@
-{ options, pkgs, ... }:
+{
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
+  nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+
   programs.niri = {
     enable = true;
-    package = options.programs.niri.package.default.overrideAttrs (old: {
+    package = pkgs.niri-unstable.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ ./niri-overview-vim-keys.patch ];
     });
   };

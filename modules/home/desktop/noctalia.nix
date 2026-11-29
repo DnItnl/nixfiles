@@ -1,7 +1,11 @@
+{ inputs, pkgs, ... }:
+
 let
   p = import ../theme/palette.nix;
 in
 {
+  home.packages = [ inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+
   programs.noctalia = {
     enable = true;
 
