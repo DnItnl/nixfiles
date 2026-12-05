@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./elan-touch.nix
     ./facer.nix
     ./nvidia.nix
     ./power.nix

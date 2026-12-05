@@ -7,5 +7,6 @@
     mangohud
     vulkan-tools
     mesa-demos
+    wineWow64Packages.stable
   ];
 }

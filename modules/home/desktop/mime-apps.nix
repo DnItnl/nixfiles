@@ -23,7 +23,7 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "inode/directory" = [ "io.github.Carlton2001.Oxyde.desktop" ];
+      "inode/directory" = [ "dev.noctalia.luciole.desktop" ];
       "application/x-bittorrent" = [ "org.qbittorrent.qBittorrent.desktop" ];
       "x-scheme-handler/magnet" = [ "org.qbittorrent.qBittorrent.desktop" ];
     }

@@ -46,9 +46,7 @@ in
 
       "Mod+Return" = spawn "Терминал Kitty (также Super+T)" [ "kitty" ];
       "Mod+T" = hidden { spawn = [ "kitty" ]; };
-      "Mod+E" = spawn "Файлы" [
-        "oxyde"
-      ];
+      "Mod+E" = spawn "Файлы" [ "luciole" ];
       "Mod+Shift+Escape" = spawn "Мониторинг системы в btop" [
         "${pkgs.kitty}/bin/kitty"
         "--title"

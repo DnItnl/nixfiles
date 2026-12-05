@@ -1,8 +1,8 @@
 {
-  description = "NixOS with niri, Noctalia and Ly (Triton host)";
+  description = "NixOS with niri and Noctalia (Triton host)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -32,9 +32,9 @@
       flake = false;
     };
 
-    oxyde-fm = {
-      url = "github:Carlton2001/Oxyde_FM";
-      flake = false;
+    luciole = {
+      url = "github:noctalia-dev/luciole/v1.0.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     zen-browser = {

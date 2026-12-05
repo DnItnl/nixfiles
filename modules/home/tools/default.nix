@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   imports = [
     ./yazi.nix
@@ -6,6 +8,8 @@
     ./editors.nix
     ./btop.nix
     ./cli.nix
-    ./oxyde-fm.nix
+    inputs.luciole.homeModules.default
   ];
+
+  programs.luciole.enable = true;
 }

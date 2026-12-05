@@ -1,25 +1,47 @@
+{ pkgs, ... }:
+
+let
+  palette = (import ../../home/theme/palette.nix).noctalia;
+in
 {
-  services.displayManager.ly.enable = true;
-
-  services.displayManager.ly.settings = {
-    full_color = false;
-    animation = "colormix";
-    colormix_col1 = "0x00000005";
-    colormix_col2 = "0x00000007";
-    colormix_col3 = "0x00000001";
-
-    bg = "0x00000001";
-    fg = "0x00000008";
-    border_fg = "0x00000007";
-
-    error_fg = "0x01000002";
-    error_bg = "0x00000001";
-
-    clock = "%H:%M";
-    bigclock = "en";
-    bigclock_seconds = false;
-    clear_password = true;
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      session.default = "Niri";
+      output.scale = 1.0;
+      appearance = {
+        scheme = "Synced";
+        hide_logo = true;
+        theme_mode = "dark";
+        font_family = "FiraCode Nerd Font";
+        palette = {
+          primary = palette.mPrimary;
+          on_primary = palette.mOnPrimary;
+          secondary = palette.mSecondary;
+          on_secondary = palette.mOnSecondary;
+          tertiary = palette.mTertiary;
+          on_tertiary = palette.mOnTertiary;
+          error = palette.mError;
+          on_error = palette.mOnError;
+          surface = palette.mSurface;
+          on_surface = palette.mOnSurface;
+          surface_variant = palette.mSurfaceVariant;
+          on_surface_variant = palette.mOnSurfaceVariant;
+          outline = palette.mOutline;
+          shadow = palette.mShadow;
+          hover = palette.mHover;
+          on_hover = palette.mOnHover;
+        };
+      };
+      keyboard = {
+        layout = "us,ru";
+        options = "grp:caps_toggle";
+      };
+    };
   };
+
+  environment.pathsToLink = [ "/share/wayland-sessions" ];
+  fonts.packages = [ pkgs.nerd-fonts.fira-code ];
 
   console.colors = [
     "1c1d20"

@@ -4,6 +4,7 @@
     ./fonts.nix
     ./niri.nix
     ./noctalia.nix
+    ./polkit.nix
     ./portals.nix
   ];
 

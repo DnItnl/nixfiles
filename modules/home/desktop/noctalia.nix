@@ -1,32 +1,24 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  ...
+}:
 
 let
   p = import ../theme/palette.nix;
+  aiUsagebar = inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  home.packages = [ inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  home.packages = [
+    (aiUsagebar.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
+    }))
+  ];
 
   programs.noctalia = {
     enable = true;
 
-    customPalettes.NixDark.dark = {
-      mPrimary = p.nixLightBlue;
-      mOnPrimary = p.bg;
-      mSecondary = p.nixBlue;
-      mOnSecondary = "#ffffff";
-      mTertiary = "#a9c7ec";
-      mOnTertiary = p.bg;
-      mError = "#e06c75";
-      mOnError = p.bg;
-      mSurface = p.bg;
-      mOnSurface = p.fg;
-      mSurfaceVariant = p.bgAlt;
-      mOnSurfaceVariant = p.fgDim;
-      mOutline = p.border;
-      mShadow = "#0c0d0e";
-      mHover = p.bgHover;
-      mOnHover = "#ffffff";
-
+    customPalettes.NixDark.dark = p.noctalia // {
       terminal = {
         background = p.bg;
         foreground = p.fg;
@@ -39,6 +31,8 @@ in
     };
 
     settings = {
+      lockscreen.fingerprint = true;
+
       plugins = {
         enabled = [
           "knyrps/nix-search"
