@@ -29,37 +29,6 @@ let
 
     exec ${pkgs.xdg-utils}/bin/xdg-open "$target"
   '';
-
-  termFileChooser = pkgs.writeShellScript "yazi-file-chooser" ''
-    set -eu
-    export PATH=${lib.makeBinPath yaziDeps}:$PATH
-
-    # These positional arguments are part of the portal chooser's command interface.
-    directory="$2"
-    path="$4"
-    out="$5"
-
-    if [ "''${6:-0}" -ge 4 ]; then
-      set -x
-    fi
-
-    args=(--chooser-file="$out")
-    if [ "$directory" = "1" ]; then
-      args+=(--cwd-file="$out.1")
-    fi
-
-    rc=0
-    ${terminal} --class termfilechooser ${yazi} "''${args[@]}" -- "$path" || rc=$?
-
-    if [ "$directory" = "1" ]; then
-      if [ ! -s "$out" ] && [ -s "$out.1" ]; then
-        cat -- "$out.1" > "$out"
-      fi
-      rm -f -- "$out.1"
-    fi
-
-    exit "$rc"
-  '';
 in
 {
   programs.yazi = {
@@ -102,10 +71,4 @@ in
     ];
     mimeType = [ "inode/directory" ];
   };
-
-  xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
-    [filechooser]
-    cmd=${termFileChooser}
-    default_dir=$HOME
-  '';
 }

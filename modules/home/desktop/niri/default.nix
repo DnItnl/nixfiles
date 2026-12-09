@@ -66,6 +66,8 @@ in
 
     window-rules = [
       {
+        opacity = 1.0;
+        draw-border-with-background = false;
         geometry-corner-radius = {
           top-left = 8.0;
           top-right = 8.0;

@@ -12,7 +12,7 @@
   ];
 
   networking.hostName = "triton";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   home-manager = {
     useGlobalPkgs = true;
@@ -27,7 +27,7 @@
         ../../modules/home/gaming.nix
       ];
 
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
     };
   };
 }

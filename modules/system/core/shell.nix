@@ -21,6 +21,8 @@ in
       nrb = "nixos-rebuild build --flake \"${hostFlake}\"";
       nup = "nix flake update --flake \"${flakePath}\"";
       ngc = "sudo nix-collect-garbage -d";
+      win-on = ''docker compose -f "$HOME/.config/winapps/compose.yaml" up -d'';
+      win-off = ''docker compose -f "$HOME/.config/winapps/compose.yaml" stop'';
     };
   };
 }

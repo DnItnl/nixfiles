@@ -24,7 +24,7 @@
     pgcli
     gnumake
     gleam
-    erlang
+    beamPackages.erlang
     rebar3
     sqlite
   ];
